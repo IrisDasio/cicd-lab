@@ -1,19 +1,8 @@
-const http = require("node:http");
-const os = require("node:os");
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { message } = require("./server");
 
-const VERSION = process.env.APP_VERSION ?? "dev";
-
-function message() {
-  return `cicd-lab ${VERSION} ${os.hostname()}`;
-}
-
-if (require.main === module) {
-  http
-    .createServer((request, response) => {
-      response.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
-      response.end(`${message()}\n`);
-    })
-    .listen(3000, () => console.log("http://localhost:3000"));
-}
-
-module.exports = { message };
+test("응답이 약속한 문구로 시작한다", () => {
+  // assert.match(message(), /^cicd-lab .+ .+$/);
+  assert.match(message(), /^hello .+ .+$/);
+});
